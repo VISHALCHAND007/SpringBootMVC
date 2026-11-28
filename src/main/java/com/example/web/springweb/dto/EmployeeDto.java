@@ -3,11 +3,11 @@ package com.example.web.springweb.dto;
 import java.time.LocalDate;
 
 public class EmployeeDto {
-    final Long id;
-    final String name;
-    final String email;
-    final LocalDate dateOfJoining;
-    final Boolean isActive;
+    private Long id;
+    private String name;
+    private String email;
+    private LocalDate dateOfJoining;
+    private Boolean isActive;
 
     public EmployeeDto(Long id, String name, String email, LocalDate dateOfJoining, Boolean isActive) {
         this.id = id;
@@ -15,6 +15,26 @@ public class EmployeeDto {
         this.email = email;
         this.dateOfJoining = dateOfJoining;
         this.isActive = isActive;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setDateOfJoining(LocalDate dateOfJoining) {
+        this.dateOfJoining = dateOfJoining;
+    }
+
+    public void setActive(Boolean active) {
+        isActive = active;
     }
 
     public Long getId() {
