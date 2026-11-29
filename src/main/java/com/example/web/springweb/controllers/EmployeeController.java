@@ -1,7 +1,7 @@
 package com.example.web.springweb.controllers;
 
-import com.example.web.springweb.entities.EmployeeEntity;
-import com.example.web.springweb.repositories.EmployeeRepository;
+import com.example.web.springweb.dto.EmployeeDto;
+import com.example.web.springweb.services.EmployeeService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,32 +11,29 @@ import java.util.List;
 public class EmployeeController {
 
     /// for now till we don't create the service layer
-    private final EmployeeRepository repository;
+    private final EmployeeService employeeService;
 
-    public EmployeeController(EmployeeRepository repository) {
-        this.repository = repository;
+    public EmployeeController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
     }
 
     /// Path Variable
     @GetMapping(value = "/{employeeId}")
-//    public EmployeeDto getEmployee(@PathVariable Long employeeId) {
-    public EmployeeEntity getEmployee(@PathVariable Long employeeId) {
-        return repository.findById(employeeId).orElse(null);
+    public EmployeeDto getEmployee(@PathVariable Long employeeId) {
+        return employeeService.getEmployee(employeeId);
     }
 
     /// Request Param
     @GetMapping
-    public List<EmployeeEntity> getAllEmployees(@RequestParam(required = false) Integer id,
-                                                @RequestParam(required = false) Boolean sortByAge) {
-//        return "Filters: " + id + " " + sortByAge;
-        return repository.findAll();
+    public List<EmployeeDto> getAllEmployees(@RequestParam(required = false) Integer id,
+                                             @RequestParam(required = false) Boolean sortByAge) {
+        return employeeService.getAllEmployees();
     }
 
     /// post
     @PostMapping
-//    public EmployeeEntity createEmployee(@RequestBody EmployeeDto inputData) {
-    public EmployeeEntity createEmployee(@RequestBody EmployeeEntity inputData) {
-        return repository.save(inputData);
+    public EmployeeDto createEmployee(@RequestBody EmployeeDto inputData) {
+        return employeeService.createEmployee(inputData);
     }
 
     /// put
