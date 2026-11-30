@@ -5,8 +5,12 @@ import com.example.web.springweb.entities.EmployeeEntity;
 import com.example.web.springweb.repositories.EmployeeRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ReflectionUtils;
 
+import java.lang.reflect.Field;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -19,9 +23,10 @@ public class EmployeeService {
         this.modelMapper = modelMapper;
     }
 
-    public EmployeeDto getEmployee(Long employeeId) {
-        EmployeeEntity employeeEntity = employeeRepository.findById(employeeId).orElse(null);
-        return modelMapper.map(employeeEntity, EmployeeDto.class);
+    public Optional<EmployeeDto> getEmployeeById(Long employeeId) {
+        return employeeRepository.findById(employeeId)
+                .map(employeeEntity -> modelMapper.map(employeeEntity, EmployeeDto.class)
+                );
     }
 
     public List<EmployeeDto> getAllEmployees() {
@@ -39,4 +44,48 @@ public class EmployeeService {
         EmployeeEntity savedEntity = employeeRepository.save(inputEmployee);
         return modelMapper.map(savedEntity, EmployeeDto.class);
     }
+
+    public EmployeeDto updateEmployeeById(Long employeeId, EmployeeDto employeeDto) {
+        boolean exists = checkIfEmployeeExists(employeeId);
+        if (!exists) return null;
+
+        EmployeeEntity employeeEntity = modelMapper.map(employeeDto, EmployeeEntity.class);
+        employeeEntity.setId(employeeId);
+        EmployeeEntity savedEmployeeEntity = employeeRepository.save(employeeEntity);
+        return modelMapper.map(savedEmployeeEntity, EmployeeDto.class);
+    }
+
+    public boolean checkIfEmployeeExists(Long employeeId) {
+        return employeeRepository.existsById(employeeId);
+    }
+
+    public boolean deleteEmployeeById(Long employeeId) {
+        boolean exists = checkIfEmployeeExists(employeeId);
+        if (!exists) return false;
+
+        employeeRepository.deleteById(employeeId);
+        return true;
+    }
+
+    public EmployeeDto patchEmployeeById(Long employeeId, Map<String, Object> updates) {
+        boolean exists = checkIfEmployeeExists(employeeId);
+        if (!exists) return null;
+
+        EmployeeEntity employeeEntity = employeeRepository.findById(employeeId).orElse(null);
+        if (employeeEntity == null) {
+            return null;
+        }
+
+        updates.forEach((key, value) -> {
+            Field fieldToBeUpdated = ReflectionUtils.findField(EmployeeEntity.class, key);
+            //make field accessible
+            if (fieldToBeUpdated != null) {
+                fieldToBeUpdated.setAccessible(true);
+                ReflectionUtils.setField(fieldToBeUpdated, employeeEntity, value);
+            }
+        });
+        EmployeeEntity savedEntity = employeeRepository.save(employeeEntity);
+        return modelMapper.map(savedEntity, EmployeeDto.class);
+    }
 }
+
