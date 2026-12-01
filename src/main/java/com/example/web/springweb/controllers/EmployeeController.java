@@ -2,8 +2,8 @@ package com.example.web.springweb.controllers;
 
 import com.example.web.springweb.dto.EmployeeDto;
 import com.example.web.springweb.services.EmployeeService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,7 +37,7 @@ public class EmployeeController {
 
     /// post
     @PostMapping
-    public ResponseEntity<EmployeeDto> createEmployee(@RequestBody EmployeeDto inputData) {
+    public ResponseEntity<EmployeeDto> createEmployee(@RequestBody @Valid EmployeeDto inputData) {
         return new ResponseEntity<>(employeeService.createEmployee(inputData), HttpStatus.CREATED);
     }
 
