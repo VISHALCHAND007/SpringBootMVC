@@ -1,6 +1,7 @@
 package com.example.web.springweb.controllers;
 
 import com.example.web.springweb.dto.EmployeeDto;
+import com.example.web.springweb.exceptions.ResourceNotFoundException;
 import com.example.web.springweb.services.EmployeeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -26,8 +27,13 @@ public class EmployeeController {
     public ResponseEntity<EmployeeDto> getEmployeeById(@PathVariable Long employeeId) {
         return employeeService.getEmployeeById(employeeId)
                 .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not found with Id: "+employeeId));
     }
+
+//    @ExceptionHandler(NoSuchElementException.class)
+//    public ResponseEntity<String> employeeNotFound(NoSuchElementException noSuchElementException) {
+//        return new ResponseEntity<>(noSuchElementException.getMessage(), HttpStatus.NOT_FOUND);
+//    }
 
     /// Request Param
     @GetMapping
@@ -43,7 +49,7 @@ public class EmployeeController {
 
     /// put
     @PutMapping(path = "/{employeeId}")
-    public ResponseEntity<EmployeeDto> updateEmployeeById(@PathVariable Long employeeId, @RequestBody EmployeeDto employeeDto) {
+    public ResponseEntity<EmployeeDto> updateEmployeeById(@PathVariable Long employeeId, @Valid @RequestBody EmployeeDto employeeDto) {
         return ResponseEntity.ok(employeeService.updateEmployeeById(employeeId, employeeDto));
     }
 

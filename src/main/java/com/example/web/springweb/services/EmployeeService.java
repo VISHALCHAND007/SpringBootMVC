@@ -2,6 +2,7 @@ package com.example.web.springweb.services;
 
 import com.example.web.springweb.dto.EmployeeDto;
 import com.example.web.springweb.entities.EmployeeEntity;
+import com.example.web.springweb.exceptions.ResourceNotFoundException;
 import com.example.web.springweb.repositories.EmployeeRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
@@ -56,7 +57,9 @@ public class EmployeeService {
     }
 
     public boolean checkIfEmployeeExists(Long employeeId) {
-        return employeeRepository.existsById(employeeId);
+        boolean result = employeeRepository.existsById(employeeId);
+        if(!result) throw new ResourceNotFoundException("Employee not found with employee Id: "+ employeeId);
+        return true;
     }
 
     public boolean deleteEmployeeById(Long employeeId) {
