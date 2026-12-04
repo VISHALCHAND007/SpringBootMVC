@@ -1,0 +1,13 @@
+Question1. List of all the annotations we have seen so far.
+=========
+Annotations we have seen so far:
+@Repository, @Service, @Entity, @Configuration, @Bean, @PostConstruct, @PreDestroy
+@RestControllerAdvice, @ExceptionHandler, => Global exception: implements the : ExceptionBodyAdvice
+@JsonFormat, @Target, @Constraint, @Retention
+@RestController, @RequestMapping, @ExceptionHandler, @GetMapping, @PostMapping, @PutMapping, @PatchMapping,
+@DeleteMapping, @PathVariable, @RequestParams @RequestBody
+
+Lombok: @Data, @NoArgsConstructor, @AllArgsConstructor, @ToString, @Getter, @Setter
+Validation: @NotNull, @NotEmpty, @NotBlank, @Max, @Min, @Range, @Email, @Pattern, @Positive, @Negative, @DecimalMin, @DecimalMax,
+@Digits, @PastOrPresent, @Past, @Present, @Future, @AssertTrue
+Entities: @Table, @Id @GeneratedValue,
